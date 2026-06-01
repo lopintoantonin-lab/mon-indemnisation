@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcul d'indemnisation et de vétusté 2026 : combien votre assurance doit-elle payer ? | MonIndemnisation</title>
+<meta name="description" content="Dégât des eaux, incendie : calculez gratuitement l'indemnisation que votre assurance doit vous verser (vétusté déduite) et vérifiez si vous êtes sous-indemnisé. Estimation en 30 secondes.">
+<link rel="stylesheet" href="styles.css?v=1">
+<link rel="canonical" href="https://lopintoantonin-lab.github.io/mon-indemnisation/">
+<meta name="author" content="Antonin Lopinto">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcul d'indemnisation et de vétusté : combien votre assurance doit-elle payer ?">
+<meta property="og:description" content="Calculez votre indemnisation après un sinistre et vérifiez si votre assureur vous propose le juste montant.">
+<meta property="og:url" content="https://lopintoantonin-lab.github.io/mon-indemnisation/">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html">Mon<span>Indemnisation</span></a>
+  <div class="nav-links">
+    <a href="mal-rembourse-degat-des-eaux.html">Mal remboursé ?</a>
+    <a href="contre-expertise-assurance.html">Contre-expertise</a>
+    <a href="grille-vetuste.html">Grille vétusté</a>
+    <a href="declarer-degat-des-eaux.html">Déclarer</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Combien votre assurance doit-elle vous rembourser ?</h1>
+  <p>Après un dégât des eaux ou un sinistre, calculez <strong>gratuitement</strong> votre indemnisation (vétusté déduite) et vérifiez si votre assureur vous propose le <strong>juste montant</strong>.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="calc">
+    <div class="field">
+      <label for="cat">Quel bien a été endommagé ?</label>
+      <select id="cat">
+        <option value="electromenager">Électroménager (lave-linge, frigo…)</option>
+        <option value="informatique">Informatique / high-tech</option>
+        <option value="tv">Télévision</option>
+        <option value="smartphone">Smartphone</option>
+        <option value="mobilier">Meuble</option>
+        <option value="literie">Literie / matelas</option>
+        <option value="vetements">Vêtements</option>
+        <option value="parquet">Parquet</option>
+        <option value="moquette">Moquette</option>
+        <option value="peinture">Peinture / papier peint</option>
+      </select>
+    </div>
+    <div class="inline">
+      <div class="field">
+        <label for="neuf">Prix d'un équivalent neuf <span class="hint">(€)</span></label>
+        <input type="number" id="neuf" placeholder="ex : 800" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="age">Âge du bien <span class="hint">(années)</span></label>
+        <input type="number" id="age" placeholder="ex : 6" inputmode="numeric">
+      </div>
+    </div>
+    <div class="field">
+      <label for="mode">Votre garantie</label>
+      <select id="mode">
+        <option value="usage">Valeur d'usage (vétusté déduite) — le plus courant</option>
+        <option value="aneuf">Valeur à neuf (vétusté récupérable sur facture)</option>
+        <option value="reequip">Rééquipement à neuf (sans vétusté)</option>
+      </select>
+    </div>
+    <div class="inline">
+      <div class="field">
+        <label for="franchise">Franchise <span class="hint">(€, optionnel)</span></label>
+        <input type="number" id="franchise" placeholder="ex : 127" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="propose">Montant proposé par l'assurance <span class="hint">(optionnel)</span></label>
+        <input type="number" id="propose" placeholder="ex : 150" inputmode="numeric">
+      </div>
+    </div>
+    <button class="btn" onclick="calc()">Calculer mon indemnisation</button>
+
+    <div class="result" id="res" aria-live="polite">
+      <div class="lbl">Indemnisation estimée</div>
+      <div class="big" id="indem">—</div>
+      <div class="row"><span>Taux de vétusté appliqué</span><b id="taux">—</b></div>
+      <div class="row"><span>Valeur d'usage (base de calcul)</span><b id="usage">—</b></div>
+      <div class="row" id="recupRow" style="display:none"><span>Complément si rachat (valeur à neuf)</span><b id="recup">—</b></div>
+      <div class="desc" id="note"></div>
+    </div>
+
+    <div class="flag" id="flag">
+      <div class="t">⚠️ Vous êtes peut-être sous-indemnisé</div>
+      <p id="flagtxt"></p>
+      <a class="btn" href="contre-expertise-assurance.html" style="width:auto;display:inline-block;padding:11px 18px">Comment contester et récupérer mon dû →</a>
+    </div>
+  </div>
+
+  <div class="note">⚠️ Estimation indicative. Il n'existe aucun barème de vétusté imposé par la loi : chaque contrat a sa propre grille. Le montant réel dépend de votre contrat et de l'expert. Vérifiez vos conditions générales.</div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">N°1</div><div class="l">le dégât des eaux, sinistre le + fréquent</div></div>
+    <div class="stat"><div class="n">+15 à 30%</div><div class="l">de gain possible après contestation</div></div>
+    <div class="stat"><div class="n">100%</div><div class="l">gratuit &amp; indépendant</div></div>
+  </div>
+
+  <h2>Vos guides</h2>
+  <div class="grid">
+    <a class="tile" href="mal-rembourse-degat-des-eaux.html"><div class="ic">😤</div><h3>Mal remboursé ?</h3><p>Que faire si l'indemnisation est trop faible.</p></a>
+    <a class="tile" href="contre-expertise-assurance.html"><div class="ic">⚖️</div><h3>La contre-expertise</h3><p>Faire revaloriser votre indemnisation.</p></a>
+    <a class="tile" href="valeur-usage-valeur-a-neuf.html"><div class="ic">📉</div><h3>Valeur d'usage vs à neuf</h3><p>Combien la vétusté vous coûte vraiment.</p></a>
+    <a class="tile" href="grille-vetuste.html"><div class="ic">📊</div><h3>Grille de vétusté</h3><p>Les taux par type de bien.</p></a>
+    <a class="tile" href="declarer-degat-des-eaux.html"><div class="ic">📝</div><h3>Déclarer son sinistre</h3><p>Délais et pièces à fournir.</p></a>
+    <a class="tile" href="vetuste-recuperable.html"><div class="ic">🔄</div><h3>Vétusté récupérable</h3><p>Récupérer la part déduite.</p></a>
+  </div>
+
+  <h2>Questions fréquentes</h2>
+  <dl class="faq">
+    <dt>Comment l'assurance calcule mon indemnisation ?</dt>
+    <dd>Elle part du prix d'un équivalent neuf aujourd'hui, retire la <strong>vétusté</strong> (l'usure liée à l'âge) puis la <strong>franchise</strong>. Avec une garantie « valeur à neuf », une partie de la vétusté vous est rendue si vous rachetez le bien sur facture.</dd>
+    <dt>Puis-je contester si je trouve le montant trop bas ?</dt>
+    <dd>Oui. Vous pouvez demander une <a href="contre-expertise-assurance.html">contre-expertise</a> : en moyenne, elle revalorise l'indemnisation de 15 à 30 %.</dd>
+    <dt>C'est quoi la franchise de 127 € ?</dt>
+    <dd>C'est un montant de franchise « dégât des eaux » très répandu, mais ce n'est pas une règle légale : votre franchise réelle est celle de votre contrat.</dd>
+  </dl>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 MonIndemnisation · <a href="a-propos.html">À propos</a> · <a href="sources-methodologie.html">Sources</a> · <a href="mentions-legales.html">Mentions légales</a></div>
+  <div>Information indépendante, non affiliée · à valeur indicative</div>
+</div></footer>
+
+<script>
+var CATS={
+  electromenager:{t:10,n:'électroménager'}, informatique:{t:20,n:'informatique'}, tv:{t:10,n:'télévision'},
+  smartphone:{t:22,n:'smartphone'}, mobilier:{t:10,n:'meuble'}, literie:{t:10,n:'literie'},
+  vetements:{t:20,n:'vêtements'}, parquet:{t:8,n:'parquet'}, moquette:{t:12,n:'moquette'}, peinture:{t:13,n:'peinture'}
+};
+var PLAF_VET=0.80, PLAF_RECUP=0.25;
+function eur(n){return n.toLocaleString('fr-FR',{maximumFractionDigits:0})+' €';}
+function calc(){
+  var c=CATS[document.getElementById('cat').value];
+  var neuf=parseFloat(document.getElementById('neuf').value)||0;
+  var age=parseFloat(document.getElementById('age').value)||0;
+  var mode=document.getElementById('mode').value;
+  var fr=parseFloat(document.getElementById('franchise').value)||0;
+  var prop=parseFloat(document.getElementById('propose').value)||0;
+  if(neuf<=0){alert('Indiquez le prix d\'un équivalent neuf.');return;}
+  var taux=Math.min(c.t/100*age, PLAF_VET);
+  var usage=neuf*(1-taux);
+  var indem, recup=0;
+  if(mode==='reequip'){ indem=Math.max(0,neuf-fr); }
+  else { indem=Math.max(0,usage-fr);
+    if(mode==='aneuf'){ recup=neuf*Math.min(taux,PLAF_RECUP); }
+  }
+  document.getElementById('taux').textContent=Math.round(taux*100)+' %';
+  document.getElementById('usage').textContent=eur(usage);
+  document.getElementById('indem').textContent=eur(indem+ (mode==='aneuf'?recup:0));
+  var rr=document.getElementById('recupRow');
+  if(mode==='aneuf'&&recup>0){document.getElementById('recup').textContent=eur(recup)+' (sur facture de rachat)';rr.style.display='flex';}
+  else{rr.style.display='none';}
+  var modeTxt={usage:"Garantie « valeur d'usage » : la vétusté est déduite définitivement.",
+    aneuf:"Garantie « valeur à neuf » : la vétusté déduite vous est rendue (souvent plafonnée à 25 %) si vous rachetez le bien sur facture.",
+    reequip:"Garantie « rééquipement à neuf » : aucune vétusté déduite."}[mode];
+  document.getElementById('note').textContent=modeTxt+" Estimation indicative, votre contrat fait foi.";
+  document.getElementById('res').classList.add('show');
+
+  var total=indem+(mode==='aneuf'?recup:0);
+  var flag=document.getElementById('flag');
+  if(prop>0 && prop < total*0.9){
+    document.getElementById('flagtxt').textContent="Votre assurance propose "+eur(prop)+", soit environ "+eur(total-prop)+" de moins que notre estimation. Un écart de ce type justifie souvent une contre-expertise (revalorisation moyenne de 15 à 30 %).";
+    flag.classList.add('show');
+  } else { flag.classList.remove('show'); }
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculateur d'indemnisation et de vétusté","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://lopintoantonin-lab.github.io/mon-indemnisation/"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Comment l'assurance calcule mon indemnisation ?","acceptedAnswer":{"@type":"Answer","text":"L'assureur part du prix d'un équivalent neuf aujourd'hui, retire la vétusté (l'usure liée à l'âge) puis la franchise. Avec une garantie valeur à neuf, une partie de la vétusté est rendue si l'on rachète le bien sur facture."}},
+{"@type":"Question","name":"Puis-je contester une indemnisation trop basse ?","acceptedAnswer":{"@type":"Answer","text":"Oui, vous pouvez demander une contre-expertise. En moyenne, elle revalorise l'indemnisation de 15 à 30 %."}},
+{"@type":"Question","name":"Qu'est-ce que la franchise de 127 € ?","acceptedAnswer":{"@type":"Answer","text":"C'est un montant de franchise dégât des eaux très répandu, mais ce n'est pas une règle légale : la franchise réelle est celle de votre contrat."}}
+]}
+</script>
+</body>
+</html>
